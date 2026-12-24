@@ -215,3 +215,20 @@ h2 { margin-bottom: 0; font-size: clamp(40px, 5vw, 62px); line-height: 1.02; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+
+/* UX: navegación y controles accesibles */
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.site-footer a:focus-visible { outline-color: var(--accent); }
+@media (max-width: 700px) {
+  .menu-toggle { min-width: 44px; min-height: 44px; }
+  body { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
+  html { scroll-padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
+  .mobile-whatsapp { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (min-width: 601px) and (max-width: 700px) {
+  body .tw3-consent-panel { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+}
